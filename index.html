@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carta para el amor de mi vida</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #fce4ec;
+    }
+
+    .screen {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    .active {
+      display: flex;
+    }
+
+    .password-screen {
+      flex-direction: column;
+    }
+
+    .input-display {
+      font-size: 26px;
+      margin: 15px 0;
+      letter-spacing: 10px;
+      min-height: 32px;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 60px);
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .key, .continue {
+      background-color: #f8bbd0;
+      border: none;
+      border-radius: 12px;
+      font-size: 18px;
+      padding: 15px;
+      cursor: pointer;
+    }
+
+    .key:hover, .continue:hover {
+      background-color: #f48fb1;
+    }
+
+    .continue {
+      margin-top: 20px;
+      padding: 12px 25px;
+      font-size: 16px;
+    }
+
+    .notepad {
+      background-color: #fff0f6;
+      border: 3px solid #f8bbd0;
+      padding: 20px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 500px;
+      text-align: left;
+      font-family: "Comic Sans MS", cursive;
+      line-height: 1.6;
+    }
+
+    .notepad h3, .notepad h4 {
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- 🔒 PANTALLA CONTRASEÑA -->
+<div id="passwordScreen" class="screen password-screen active">
+  <h2>🔒 Ingresa la contraseña</h2>
+
+  <div id="inputDisplay" class="input-display"></div>
+
+  <div class="keypad">
+    <button class="key" onclick="addDigit('1')">1</button>
+    <button class="key" onclick="addDigit('2')">2</button>
+    <button class="key" onclick="addDigit('3')">3</button>
+    <button class="key" onclick="addDigit('4')">4</button>
+    <button class="key" onclick="addDigit('5')">5</button>
+    <button class="key" onclick="addDigit('6')">6</button>
+    <button class="key" onclick="addDigit('7')">7</button>
+    <button class="key" onclick="addDigit('8')">8</button>
+    <button class="key" onclick="addDigit('9')">9</button>
+
+    <button class="key" onclick="deleteDigit()">⌫</button>
+    <button class="key" onclick="addDigit('0')">0</button>
+    <div></div>
+  </div>
+
+  <button class="continue" onclick="checkPassword()">Continuar 💌</button>
+</div>
+
+<!-- 💌 CARTA -->
+<div id="notepadScreen" class="screen">
+  <div class="notepad">
+    <h3>📅 14 de febrero 2026</h3>
+    <h4>💌 Mi amorcito de mi vida:</h4>
+
+    <p>Hoy es San Valentín pero la verdad es que para mí cualquier día tiene sentido desde que tú existes en mi vida. Aun así quiero aprovechar este momento para decirte todo lo que significas para mí aunque sé que ni mil cartas alcanzarían para explicarlo por completo.</p>
+
+    <p>Desde el primer instante en que llegaste a mi vida algo dentro de mí supo que eras especial, no fue solo amor, fue esa sensación de hogar, de calma y de felicidad que aparece cuando todo encaja. Contigo aprendí que amar no es solo sentir mariposas, sino elegir todos los días, cuidar, comprender y acompañar. Y créeme que elegirte ha sido y siempre será la decisión más hermosa que he tomado.</p>
+
+    <p>Amo cada parte de ti, tu forma de sonreír, la manera en que hablas, tus gestos, incluso esos pequeños detalles que tienes y que para mí lo son todo. Amo como me ves sin importar la pantalla de por medio, amo como me haces sentir segura, como logras que incluso mis días más grises se iluminen solo con tu presencia. Eres mi refugio, mi paz y mi lugar favorito en el mundo.</p>
+
+    <p>No digo que nuestro amor sea perfecto porque no lo necesita, lo nuestro es real y fuerte. Hemos aprendido a enfrentar las cosas juntas, a apoyarnos incluso cuando el camino se vuelve complicado. Y si amar significa luchar, crecer y sanar quiero hacerlo contigo, siempre contigo. No hay adversidad que me asuste si sé que nos tenemos una a la otra.</p>
+
+    <p>Gracias por amarme de una forma tan bonita, tan sincera y tan única. Gracias por tu paciencia, por tu ternura y por creer en mí incluso cuando yo dudo, gracias por enseñarme que el amor también es cuidado, respeto y entrega. Contigo he aprendido a amar mejor y a ser una mejor persona.</p>
+
+    <p>Quiero que sepas que eres el amor de mi vida y todo lo que necesito en ella, mi hogar, mi paz, mi sueño cumplido. Quiero un futuro contigo, lleno de momentos simples, risas compartidas, abrazos largos y promesas que se renuevan cada día. Quiero despertar a tu lado, crecer contigo y seguir eligiéndote una y otra vez, sin dudas, sin miedos.</p>
+
+    <p>Feliz San Valentín, mi amor hermosa, gracias por existir, por quedarte y por amarme como lo haces.  
+    Te amo con cada latido de mi corazón, hoy, mañana y siempre. Y si el amor tuviera nombre, sin duda llevaría el tuyo.</p>
+  </div>
+</div>
+
+<script>
+  const correctPassword = "0701";
+  let input = "";
+
+  function updateDisplay() {
+    document.getElementById("inputDisplay").textContent = input;
+  }
+
+  function addDigit(digit) {
+    if (input.length < 4) {
+      input += digit;
+      updateDisplay();
+    }
+  }
+
+  function deleteDigit() {
+    input = input.slice(0, -1);
+    updateDisplay();
+  }
+
+  function checkPassword() {
+    if (input === correctPassword) {
+      document.getElementById("passwordScreen").classList.remove("active");
+      document.getElementById("notepadScreen").classList.add("active");
+    } else {
+      alert("Contraseña incorrecta 💔");
+      input = "";
+      updateDisplay();
+    }
+  }
+</script>
+
+</body>
+</html>
